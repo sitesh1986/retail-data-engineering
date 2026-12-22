@@ -1,0 +1,42 @@
+
+bundle:
+  name: retail_data_engineering
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for retail data
+
+  env:
+    description: Environment identifier
+
+  cluster_policy:
+    description: Databricks compute policy ID
+
+targets:
+
+  dev_personal:
+    mode: development
+    default: true
+
+    workspace:
+      host: https://adb-7405614116263809.9.azuredatabricks.net
+
+    variables:
+      catalog: ${workspace.current_user.short_name}
+      env: dev_personal
+      cluster_policy: ${var.dev_job_compute_default}
+
+  dev:
+    mode: production
+
+    workspace:
+      host: https://adb-7405614116263809.9.azuredatabricks.net
+      root_path: /Workspace/Shared/bundles/retail_data_engineering
+
+    variables:
+      catalog: retail_dev
+      env: dev
+      cluster_policy: ${var.dev_job_compute_default}
