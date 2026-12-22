@@ -4,6 +4,7 @@ from pyspark.sql import functions as F
 class AutoloaderIngestion:
     def __init__(self,
                  spark,
+                 dbutils,
                  storage_path,
                  state_path,
                  catalog,
@@ -11,6 +12,7 @@ class AutoloaderIngestion:
                  ):
         print("Initializing AutoloaderIngestion")
         self.spark = spark
+        self.dbutils = dbutils
         self.storage_path = storage_path
         self.state_path = state_path
         self.catalog = catalog
